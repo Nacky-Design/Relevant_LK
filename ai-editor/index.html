@@ -326,6 +326,36 @@ header.bar:not(.foot) .btn,.tabs button,.choices button,.choices button:nth-chil
 }
 .talk .rail{display:flex}#resetHotel{margin-left:auto;color:var(--b);font-size:14px;min-height:38px}#resetHotel:hover{text-decoration:underline}
 @media(max-width:380px){#resetHotel{font-size:13px}.talk .rail{gap:5px;font-size:16px}}
+@media(min-width:961px){
+.studio{--size:clamp(454px,65svh,752px)}
+.canvas{padding:13px}
+.mobileView .frame{width:46.21cqh;border-radius:5.2cqh;box-shadow:0 0 0 3px #15202e,0 0 0 5px #708295,0 6px 12px #0a183633}
+.mobileView .frame:before{content:'';position:absolute;z-index:3;background:#1b2227;pointer-events:none;top:1%;height:2%;width:19%;left:40.5%;border-radius:20px}
+#demo{padding-block:clamp(16px,3.4svh,48px)}
+#demo h2{max-width:none}
+.studio{margin-top:clamp(16px,2.5svh,34px)}
+}
+@media(max-width:540px){
+ .canvas{height:clamp(246px,calc(100svh - 375px),470px)}
+ .dialogue{padding:5px 0;gap:5px;font-size:16px;line-height:1.22}
+ .query{height:3.25em;width:96%;padding:4px 10px}
+ .reply{height:4.15em}
+ .choices{gap:5px;padding-block:6px}
+ .choices button{min-height:44px;line-height:1.14}
+ .talk .rail{height:38px}
+ #demo{padding-block:8px}
+ .studio{margin-top:8px}
+}
+@media(max-width:390px){
+ .query{height:3.95em;width:100%;padding:0 7px}
+ .reply{height:4.2em}
+ .canvas{height:clamp(240px,calc(100svh - 389px),448px)}
+}
+@media(max-width:365px){
+ .dialogue{font-size:15px}.reply{height:5.15em}
+ .talk .rail{font-size:15px}.choices{gap:3px}
+ #resetHotel{font-size:12px}
+}
 </style></head><body><header class="w bar"><a class="logo" href="https://relevant.ru/"><img src="https://relevant.ru/images/logo.svg" alt="Relevant" width="140" height="36"></a><nav><a href="https://relevant.ru/about/">О компании</a><a href="https://relevant.ru/services/">Услуги</a><a href="https://relevant.ru/cases/">Кейсы</a><a href="https://relevant.ru/news/">Новости</a><a href="https://relevant.ru/contacts/">Контакты</a></nav><a class="phone" href="tel:+74994000868">+7 499 400-08-68</a><a class="btn" href="#check">Обсудить подключение</a></header>
 <main><section class="hero"><video src="./wave.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" id="heroWave"></video><div class="w"><h1>Обновляйте сайт<br>через ChatGPT</h1><p>Создавайте страницы и меняйте цены в чате. Настроим ChatGPT для одного раздела вашего сайта и научим редактора собирать черновики из готовых блоков. Публикацию контролируете вы.</p><div class="amount">Подключение от 30 000 ₽</div><div class="flex"><a class="btn" href="#demo">Попробовать демо</a><a class="btn outline" href="#price">Что входит в стоимость</a></div></div></section><section id="demo" class="tint"><div class="w"><h2>Как меняется сайт по вашему запросу</h2>
 <div class="studio"><div class="talk"><div class="rail"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 1-2Z M8 9h9 M8 13h5"/></svg>Чат с ChatGPT<button id="resetHotel" hidden>Начать заново</button></div>
@@ -482,7 +512,92 @@ main:focus-visible{outline:2px solid #de9b41;outline-offset:-2px}
  .links{font-size:11.5px}
  .times{padding-inline:3%}
 }
-</style><div class="wrap"><header><button class="logo" data-go="home"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 21a18 18 0 0 1 36 0"/><path d="M10 21a14 14 0 0 1 28 0"/><path d="M14 21a10 10 0 0 1 20 0"/><path d="M18 21a6 6 0 0 1 12 0"/><path d="M2 25q5 -4 11 0t11 0t11 0t11 0"/><path d="M2 30q5 -4 11 0t11 0t11 0t11 0"/><path d="M2 35q5 -4 11 0t11 0t11 0t11 0"/></svg>БЕРЕГ</button><div class="links"><button data-go="home">Дом</button><button data-go="services">Отдых</button><button data-go="case">Встречи</button><button data-go="gallery">Галерея</button></div></header><main tabindex="0" aria-label="Сайт отеля Берег"></main></div>`;
+.wrap{position:relative}
+header{z-index:4;background:#fcf9f1}
+header button{position:relative}
+.hamb{display:none}
+main{scrollbar-width:none;scrollbar-gutter:auto}
+main::-webkit-scrollbar{display:none}
+.meter{position:absolute;right:3px;top:16%;height:79%;width:4px;background:#81998638;border-radius:4px;pointer-events:none;z-index:2}
+.meter i{display:block;border-radius:5px;background:#557769;height:25%;box-shadow:0 0 0 1px #fffc}
+.cover{position:relative;isolation:isolate;overflow:hidden;background-image:linear-gradient(transparent 10%,#051c14d9),var(--bg)}
+.oldCover{position:absolute;inset:0;background:linear-gradient(transparent 10%,#051c14d9),var(--house) center 56%/cover;z-index:-1}
+.rate{border-bottom:1px solid #173e3330}
+.rate strong{display:inline-block;border-radius:5px;font-variant-numeric:tabular-nums}
+.times{overflow:hidden}
+blockquote{font:italic 500 clamp(26px,4cqw,44px)/1.08 Beregovoy,serif;margin:5cqh 0;padding:4cqh 5%;border-radius:10px;background:#e6ecdf}
+cite{display:block;font:14px/1.5 Shore,sans-serif;margin-top:12px}
+.related,.inlinePhotos{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.related{justify-content:space-between}
+.related .back{margin:0}
+.inlinePhotos button{flex:1}
+.inlinePhotos img{display:block;width:100%;border-radius:8px;aspect-ratio:1.25;object-fit:cover}
+.inlinePhotos button:hover img{filter:brightness(1.12)}
+.card img,.lead{object-position:center 44%}
+@container(min-width:551px){
+ .rate{min-height:24cqh}.rate small{font-size:clamp(14px,2cqw,20px)}
+ .rate .pill{padding:12px 24px}
+ .cover h1{font-size:8.8cqw}
+ .cards{row-gap:20px}
+ .card .name{font-size:clamp(21px,3.1cqw,37px)}
+ .lead{height:34cqh}
+}
+@container(max-width:550px){
+ .logo svg{display:block}
+ .hamb{display:grid;place-items:center;width:44px}
+ .hamb span{width:22px;height:9px;border-block:1.5px solid}
+ .hamb[aria-expanded=true] span{height:0;border-bottom:0}
+ .links{display:none;position:absolute;top:48px;inset-inline:0;grid-template-columns:1fr 1fr;gap:2px;background:#fcf9f1;box-shadow:0 12px 22px #112d2630;font-size:15px;padding:6px}
+ .links.open{display:grid}
+ .links button{background:#eff1e8;border-radius:4px}
+ .cover h1{font-size:10.4cqw}
+ .meter{width:3px}
+ .copy p,.cols p{line-height:1.45}
+ .split img{aspect-ratio:1.6;object-fit:cover}
+ .card .bottom{font-size:15px}
+ .lead{height:31cqh}
+ .view button{width:44px;height:44px}
+}
+@container(max-width:550px) and (min-height:366px){
+ .short{min-height:98px;height:34cqh}
+ .times,.rate{min-height:70px}
+ .times h2{font-size:21px}
+ .cover h1{font-size:12.3cqw}
+ .roll img{object-fit:contain}
+ .view button{bottom:5%}
+ .card img{height:25cqh}
+ .card .name{padding-top:12px}
+ .rate{gap:4px}
+}
+@container(max-height:365px){
+ .card img{position:static;width:100%;height:100%;min-height:0}
+ .card{grid-template-rows:auto auto auto}
+ .cover{min-height:86px}
+ .short{min-height:66px}
+ .meter{top:21%;height:75%}
+}
+@container(max-width:310px) and (max-height:365px){
+ .card .desc,.card .bottom{font-size:13px;padding-block:3px}
+ .card .bottom{padding-bottom:8px}
+ .card .name{font-size:20px;padding-top:6px}
+ .cards{margin-top:8px}
+}
+@container(min-width:551px) and (max-height:395px){
+ .cover{height:52cqh;min-height:120px}
+ .short{height:36cqh;min-height:90px}
+ .cover h1{font-size:7cqw}
+ .times{padding:8px 4%;min-height:60px}
+ .rate{padding:7px 0;min-height:68px}
+ .card{display:flex}
+ .card img{height:26cqh}
+}
+@container(max-width:550px) and (min-height:366px) and (max-height:460px){
+ .short{height:32cqh}
+ .short p{display:none}
+ .times{padding-block:7px;min-height:58px}
+ .rate{min-height:64px;padding-block:6px}
+}
+</style><div class="wrap"><header><button class="logo" data-go="home"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 21a18 18 0 0 1 36 0"/><path d="M10 21a14 14 0 0 1 28 0"/><path d="M14 21a10 10 0 0 1 20 0"/><path d="M18 21a6 6 0 0 1 12 0"/><path d="M2 25q5 -4 11 0t11 0t11 0t11 0"/><path d="M2 30q5 -4 11 0t11 0t11 0t11 0"/><path d="M2 35q5 -4 11 0t11 0t11 0t11 0"/></svg>БЕРЕГ</button><div class="links"><button data-go="home">Дом</button><button data-go="services">Отдых</button><button data-go="meetings">Встречи</button><button data-go="gallery">Галерея</button></div><button class="hamb" aria-label="Меню отеля" aria-expanded="false"><span></span></button></header><div class="meter"><i></i></div><main tabindex="0" aria-label="Сайт отеля Берег"></main></div>`;
 const main=root.querySelector('main'),find=q=>root.querySelector(q);
 const photos=[
  [canvas.style.getPropertyValue('--house').slice(4,-1),'Дом у реки'],
@@ -492,11 +607,12 @@ const photos=[
 const requests=[
  ['Измени цену за ночь с 9 000 на 10 500 ₽.','Обновил цену на странице дома.','home'],
  ['Поставь на обложку вид с террасы.','Заменил фото дома на вид с террасы.','home'],
- ['Добавь блок с заездом в 15:00 и выездом до 12:00.','Добавил время заезда и выезда под фото.','home'],
- ['Добавь тур для двоих на две ночи с завтраками за 18 000 ₽.','Добавил карточку тура и страницу с программой.','services'],
- ['Собери кейс о выезде 24 коллег. В 10:00 сессия, в 18:00 ужин.','Собрал статью с программой дня и фото.','case']];
+ ['Добавь заезд с 15:00 и выезд до 12:00.','Добавил время заезда и выезда под фото.','home'],
+ ['Добавь тур на две ночи с завтраками за 18 000 ₽.','Добавил тур. В карточке есть программа.','services'],
+ ['Оформи кейс. 24 коллеги, сессия в 10:00, ужин в 18:00.','Кейс с фото и программой уже во «Встречах».','case']];
 const edits=new Set();
 let page='home',previous='home',shot=0,task=-1;
+photos.push(['meeting.webp','Команда на террасе у реки']);
 const img=i=>`<img src="${photos[i][0]}" alt="${photos[i][1]}" draggable="false">`;
 const money=()=>edits.has(0)?'10 500 ₽':'9 000 ₽';
 const house=()=>`<div class="cover ${edits.has(2)?'short':''}" style="--bg:var(--${edits.has(1)?'water':'house'})"><h1>Дом <em>с террасой</em></h1><p>Панорамные окна и выход к Волге</p></div>
@@ -506,23 +622,39 @@ ${edits.has(2)?'<div class="times"><h2>Заселение</h2><div><span>Зае�
 const stories={
  tour:['Выходные <em>у Волги</em>','Две ночи в доме у реки и завтраки для двоих за 18 000 ₽.',0,
  [['Вечер пятницы','Оставьте вещи в доме и спуститесь к Волге. С берега хорошо видно, как солнце уходит за лес.'],['Суббота','После завтрака прогуляйтесь вдоль реки. На обратном пути отдохните в шезлонгах на террасе.'],['Воскресенье','Начните день с кофе у окна. До выезда в 12:00 хватит времени ещё раз заглянуть на берег.']],3,'Завтрак на террасе','В тёплое утро накройте столик у воды. Оба завтрака для двоих уже входят в стоимость тура.'],
- case:['Выезд <em>команды</em>','Как 24 коллеги провели стратегическую сессию и встретили закат за ужином у Волги.',5,
+ case:['Выезд <em>команды</em>','24 участника, одна стратегическая сессия и ужин на берегу Волги.',6,
  [['10:00 · Сессия','Вместе с руководителями отделов подвели итоги года и выбрали три вопроса для обсуждения.'],['14:00 · В группах','После обеда разделились на три команды. Каждая подготовила план и представила его коллегам.'],['18:00 · Ужин','За ужином на террасе коллеги из разных отделов смогли наконец поговорить о жизни за пределами офиса.']],1,'Что решили за день','К вечеру у каждой группы был план на квартал. Перед отъездом договорились, кто соберёт предложения в общий документ.'],
  breakfast:['Завтрак <em>на террасе</em>','Утренний кофе, свежая выпечка и ягоды для двоих за 1 500 ₽.',3,[],1,'Прямо к дому','Выберите время с 8 до 11 утра. Мы принесём завтрак на террасу или накроем стол в доме.'],
  river:['Прогулка <em>у реки</em>','Часовая прогулка по сосновому берегу входит в проживание.',1,[],5,'Вдоль Волги','Начните с тропинки у дома, спуститесь к реке и идите вдоль воды до поворота. На обратном пути загляните на смотровую площадку.']
 };
+Object.assign(stories,{
+ spa:['Вечер <em>для двоих</em>','Чай из лесных трав и ванна с видом на сосны за 2 500 ₽.',4,[],2,'Время для себя','К вечеру в доме будут ждать махровые халаты, соль для ванны и чайный набор.'],
+ night:['Ночь <em>у реки</em>','Отдых в доме с террасой для двоих.',2,[],0,'Дом среди сосен','Откройте панорамные двери спальни и выйдите к реке прямо из дома.'],
+ dinner:['Ужин <em>на террасе</em>','Как семья из трёх поколений собралась за одним столом.',1,[],5,'После заката','К вечеру зажгли свет на террасе и смотрели старые семейные фотографии.'],
+ retreat:['Утро <em>в тишине</em>','Воскресная встреча клуба любителей природы.',5,[],1,'У воды','После прогулки по лесу участники обсудили, как меняется берег от сезона к сезону.']
+});
+function meetings(){
+ return '<div class="copy"><h1>Встречи <em>на Волге</em></h1><div class="cards">'+(edits.has(4)?card('case',6,'Выезд команды','Сессия и ужин для 24 коллег','Читать кейс'):'')+card('dinner',1,'Ужин на террасе','Семейный праздник','Читать')+card('retreat',5,'Утро в тишине','Прогулка с натуралистами','Читать')+'</div></div>'
+}
+function extras(id){
+ const isCase=id==='case',group=['case','dinner','retreat'].includes(id);
+ const quote=isCase?'<blockquote>«До поездки у нас было три списка идей. Домой мы увезли один план на квартал.»<cite>Мария, организатор встречи</cite></blockquote>':'';
+ const pics=(isCase||id==='tour')?'<div class="inlinePhotos">'+(isCase?[0,1,5]:[2,3,4]).map(i=>'<button data-go="gallery" data-shot="'+i+'">'+img(i)+'</button>').join('')+'</div>':'';
+ const next=group?(id==='dinner'?'retreat':'dinner'):(id==='breakfast'?'river':'breakfast');
+ return quote+pics+'<div class="related"><button class="pill" data-go="'+(group?'meetings':'services')+'">'+(group?'Все встречи':'Варианты отдыха')+' →</button><button class="back" data-go="'+next+'">'+stories[next][0]+' ↗</button></div>'
+}
 function story(id){
  const [title,deck,hero,parts,pic,heading,text]=stories[id];
- return `<article class="copy"><h1>${title}</h1><p>${deck}</p>${img(hero).replace('<img','<img class="lead"')}${parts.length?'<div class="cols">'+parts.map(([h,p])=>'<div><h2>'+h+'</h2><p>'+p+'</p></div>').join('')+'</div>':''}<div class="split">${img(pic)}<div><h2>${heading}</h2><p>${text}</p></div></div><button data-go="services" class="pill">Варианты отдыха →</button></article>`;
+ return `<article class="copy"><h1>${title}</h1><p>${deck}</p>${img(hero).replace('<img','<img class="lead"')}${parts.length?'<div class="cols">'+parts.map(([h,p])=>'<div><h2>'+h+'</h2><p>'+p+'</p></div>').join('')+'</div>':''}<div class="split">${img(pic)}<div><h2>${heading}</h2><p>${text}</p></div></div>${extras(id)}</article>`;
 }
 function card(id,i,title,details,price){
- return `<button class="card" data-go="${id}">${img(i)}${id==='tour'?'<span class="badge">Новинка</span>':''}<span class="name">${title}</span><span class="desc">${details}</span><span class="bottom">${price}<span>↗</span></span></button>`;
+ return `<button class="card" data-go="${id}">${img(i)}${(id==='tour'||id==='case')?'<span class="badge">Новинка</span>':''}<span class="name">${title}</span><span class="desc">${details}</span><span class="bottom">${price}<span>↗</span></span></button>`;
 }
 function services(){
- return `<div class="copy"><h1>Отдых <em>на берегу</em></h1><div class="cards">${edits.has(3)?card('tour',0,'Выходные у Волги','2 ночи для двоих с завтраками','18 000 ₽'):''}${card('breakfast',3,'Завтрак на террасе','С 8 до 11 утра для двоих','1 500 ₽')}${card('river',1,'Прогулка у реки','Час по лесной тропе','Включено')}</div></div>`;
+ return `<div class="copy"><h1>Отдых <em>на берегу</em></h1><div class="cards">${edits.has(3)?card('tour',0,'Выходные у Волги','2 ночи для двоих с завтраками','18 000 ₽'):''}${card('breakfast',3,'Завтрак на террасе','С 8 до 11 утра для двоих','1 500 ₽')}${card('river',1,'Прогулка у реки','Час по лесной тропе','Включено')}${card('spa',4,'Вечер для двоих','Ванна и травяной чай','2 500 ₽')}${card('night',2,'Ночь у реки','Дом с террасой',money())}</div></div>`;
 }
 function gallery(){
- main.innerHTML=`<div class="album"><div class="view"><div class="roll">${photos.map((_,i)=>img(i)).join('')}</div><button id="prev" aria-label="Предыдущее фото">←</button><button id="next" aria-label="Следующее фото">→</button></div><div class="caption"><button id="back">← Назад</button><span aria-live="polite"></span><b></b></div><div class="film">${photos.map((_,i)=>'<button>'+img(i)+'</button>').join('')}</div></div>`;
+ main.innerHTML=`<div class="album"><div class="view"><div class="roll">${photos.slice(0,6).map((_,i)=>img(i)).join('')}</div><button id="prev" aria-label="Предыдущее фото">←</button><button id="next" aria-label="Следующее фото">→</button></div><div class="caption"><button id="back">← Назад</button><span aria-live="polite"></span><b></b></div><div class="film">${photos.slice(0,6).map((_,i)=>'<button>'+img(i)+'</button>').join('')}</div></div>`;
  const strip=find('.roll'),film=find('.film'),area=find('.view');
  function move(n){
   const diff=Math.abs(shot-n);shot=(n+6)%6;
@@ -541,54 +673,163 @@ function gallery(){
  area.onpointercancel=()=>{start=null;move(shot)};
  move(shot);
 }
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let intro=true,phone=false,scroller,priceTick,offset=0,readingMark;
+const desktop=matchMedia('(min-width:961px)');
+const menu=find('.hamb'),links=find('.links');
+function menuOpen(v){menu.setAttribute('aria-expanded',String(v));links.classList.toggle('open',v)}
+menu.onclick=()=>menuOpen(!links.classList.contains('open'));
+const bar=find('.meter i');
+function meter(){
+ const distance=main.scrollHeight-main.clientHeight;
+ bar.parentNode.hidden=distance<2;
+ bar.style.transform='translateY('+Math.max(0,Math.min(1,main.scrollTop/(distance||1)))*300+'%)';
+}
+main.onscroll=meter;
+function remember(){
+ const top=main.getBoundingClientRect().top;
+ const nodes=[...main.querySelectorAll('h1,.lead,.cols>div,.split,blockquote,.inlinePhotos,.card,.rate,.times,.copy>p,.related')];
+ const el=nodes.find(n=>n.getBoundingClientRect().bottom>top+1);
+ return {fraction:main.scrollTop/Math.max(1,main.scrollHeight-main.clientHeight),index:nodes.indexOf(el),dy:el?(el.getBoundingClientRect().top-top)/main.getBoundingClientRect().height:0};
+}
+function restore(mark){
+ if(!mark)return;
+ const el=main.querySelectorAll('h1,.lead,.cols>div,.split,blockquote,.inlinePhotos,.card,.rate,.times,.copy>p,.related')[mark.index];
+ const fraction=mark.fraction;
+ if(fraction<=.005||fraction>.995||!el){main.scrollTop=fraction*(main.scrollHeight-main.clientHeight);return}
+ const rect=main.getBoundingClientRect();
+ main.scrollTop+=((el.getBoundingClientRect().top-rect.top)/rect.height-mark.dy)*main.clientHeight;
+}
+function animate(el,frames,duration=420,delay=0){
+ if(el&&!reduced.matches)return el.animate(frames,{duration,delay,easing:'cubic-bezier(.22,.72,.18,1)',fill:'backwards'});
+}
+function appear(el,delay=0){
+ animate(el,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],380,delay)
+}
+function stopScroll(){cancelAnimationFrame(scroller)}
+for(const ev of ['pointerdown','wheel','touchstart','keydown'])host.addEventListener(ev,stopScroll,{passive:true});
+function nudge(){
+ if(reduced.matches)return;
+ const start=performance.now();
+ function step(now){
+ const t=Math.min(1,Math.max(0,(now-start-760)/650));
+ main.scrollTop=Math.min(main.clientHeight*.14,52)*(1-Math.cos(t*Math.PI))/2;
+ if(t<1)scroller=requestAnimationFrame(step)
+ }
+ scroller=requestAnimationFrame(step)
+}
+function transition(i,was){
+ if(reduced.matches)return;
+ const cover=find('.cover');
+ if(i===0){
+ const el=find('.rate strong'),start=performance.now();
+ if(!was){
+ const tick=now=>{
+ const t=Math.min(1,Math.max(0,(now-start-220)/620));
+ el.textContent=(9000+Math.round(30*(1-(1-t)**3))*50).toLocaleString('ru-RU')+' ₽';
+ if(t<1)priceTick=requestAnimationFrame(tick);else el.textContent=money();
+ };tick(start)
+ }
+ animate(el,[{background:'#ffdc80',boxShadow:'0 0 0 6px #ffdc80'},{background:'#ffdc80',offset:.55},{background:'transparent',boxShadow:'0 0 0 6px transparent'}],1120,220);
+ }else if(i===1){
+ const old=document.createElement('div');old.className='oldCover';cover.prepend(old);
+ const a=animate(old,[{opacity:1},{opacity:0}],820,210);a.onfinish=()=>old.remove();
+ }else if(i===2){
+ const block=find('.times'),height=block.offsetHeight;
+ animate(block,[{opacity:0,clipPath:'inset(0 0 100% 0)'},{opacity:1,clipPath:'inset(0 0 0 0)'}],620,230);
+ for(const el of [find('.rate'),find('.copy')])animate(el,[{transform:'translateY(-'+height+'px)'},{transform:'translateY(0)'}],620,230);
+ animate(cover,[{height:cover.offsetHeight+height+'px',marginBottom:-height+'px'},{height:cover.offsetHeight+'px',marginBottom:'0px'}],620,230);
+ }else if(i===3){
+ const cards=[...main.querySelectorAll('.card')];
+ const rect=cards.map(c=>c.getBoundingClientRect());
+ for(let j=1;j<cards.length;j++){
+ const x=rect[j-1].left-rect[j].left,y=rect[j-1].top-rect[j].top;
+ if(x<0)appear(cards[j],230);
+ else animate(cards[j],[{transform:'translate('+x+'px,'+y+'px)'},{transform:'none'}],550,180)
+ }
+ animate(cards[0],[{opacity:0,transform:'scale(.92) translateY(12px)'},{opacity:1,transform:'none'}],520,370)
+ }else{
+ ['h1','.copy>p','.lead','.cols','.split'].forEach((s,n)=>appear(find(s),150+n*125));nudge()
+ }
+}
 function go(id,action=false){
- if(id==='gallery'&&page!=='gallery'){previous=page;shot=edits.has(1)&&page==='home'?1:0}
+ menuOpen(false);stopScroll();cancelAnimationFrame(priceTick);
+ const returning=page==='gallery'&&id===previous;
+ if(id==='gallery'&&page!=='gallery'){previous=page;readingMark=remember();shot=edits.has(1)&&page==='home'?1:0}
  page=id;
- const active=stories[id]&&id!=='case'?'services':id;
+ const active=id==='meetings'||id==='case'||id==='dinner'||id==='retreat'?'meetings':stories[id]?'services':id;
  root.querySelectorAll('.links button').forEach(el=>el.setAttribute('aria-current',String(el.dataset.go===active)));
  if(id==='gallery')gallery();
  else if(id==='home')main.innerHTML=house();
  else if(id==='services')main.innerHTML=services();
- else if(id==='case'&&!edits.has(4))main.innerHTML='<div class="copy"><h1>Встречи <em>на Волге</em></h1><p>Утром собираемся на рабочую сессию, вечером ужинаем на террасе у реки.</p>'+img(5).replace('<img','<img class="lead"')+'<button class="back" data-go="gallery">Фотографии отеля →</button></div>';
+ else if(id==='meetings')main.innerHTML=meetings();
  else main.innerHTML=story(id);
  main.scrollTop=0;
- if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
- const target=action&&task===0?find('.rate strong'):action&&task===2?find('.times'):main.firstElementChild;
- target.animate([{opacity:.45,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:300});
- if(action&&(task===0||task===2))target.animate([{backgroundColor:'#ffdc80'},{backgroundColor:'transparent'}],{duration:1550});
- }
+ if(returning&&!action)restore(readingMark);
+ if(!action&&!returning)appear(main.firstElementChild);
+ meter()
 }
-root.addEventListener('click',e=>{const link=e.target.closest('[data-go]');if(link)go(link.dataset.go)});
+root.addEventListener('click',e=>{
+ const link=e.target.closest('[data-go]');if(link){go(link.dataset.go);if(link.dataset.shot){shot=Number(link.dataset.shot);gallery()}main.focus({preventScroll:true})}
+ else if(!e.target.closest('.hamb'))menuOpen(false)
+});
 host.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&links.classList.contains('open')){menuOpen(false);menu.focus();return}
  if(page!=='gallery')return;
  if(e.key==='Escape')go(previous);
  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();find(e.key==='ArrowLeft'?'#prev':'#next').click()}
 });
-function choose(i){
- $('resetHotel').hidden=false;task=i;edits.add(i);
+function choose(i,auto=false){
+ intro=false;
+ const was=edits.has(i);task=i;edits.add(i);$('resetHotel').hidden=false;
  opts.forEach((el,j)=>press(el,i===j));
- const [q,r,id]=requests[i];$('query').textContent=q;$('reply').textContent=r;
- go(id,true);
- if(innerWidth<=540&&frame.getBoundingClientRect().bottom>innerHeight){frame.scrollIntoView({block:'end',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})}
+ const [q,r,id]=requests[i];
+ for(const el of [$('query'),$('reply')])el.getAnimations().forEach(a=>a.cancel());
+ $('query').textContent=q;$('reply').textContent=r;
+ appear($('query'));appear($('reply'),280);
+ go(id,true);transition(i,was);
+ if(!auto&&innerWidth<=540&&frame.getBoundingClientRect().bottom>innerHeight+2)frame.scrollIntoView({block:'end',behavior:reduced.matches?'instant':'smooth'})
 }
 opts.forEach((el,i)=>el.onclick=()=>choose(i));
-function resetHotel(){edits.clear();task=-1;$('resetHotel').hidden=true;
-$('query').textContent='Открой сайт отеля «Берег».';
-$('reply').textContent='Открыл страницу дома. Какую правку внести?';
-opts.forEach(el=>press(el,false));
-go('home');}
-$('resetHotel').onclick=resetHotel;resetHotel();
-const desktop=matchMedia('(min-width:961px)');
-let phone=false;
+function resetHotel(){
+ edits.clear();task=-1;$('resetHotel').hidden=true;
+ for(const el of [$('query'),$('reply')])el.getAnimations().forEach(a=>a.cancel());
+ $('query').textContent='Открой сайт отеля «Берег».';
+ $('reply').textContent='Открыл страницу дома. Какую правку внести?';
+ opts.forEach(el=>press(el,false));go('home')
+}
+$('resetHotel').onclick=()=>{intro=false;resetHotel()};resetHotel();
+let trigger;
+const studio=canvas.closest('.studio');
+for(const ev of ['pointerdown','keydown','focusin'])studio.addEventListener(ev,()=>{intro=false;clearTimeout(trigger)},{capture:true});
+const observe=new IntersectionObserver(([entry])=>{
+ clearTimeout(trigger);
+ if(intro&&entry.intersectionRatio>=.65&&!reduced.matches)trigger=setTimeout(()=>{if(intro&&!document.hidden){choose(1,true);observe.disconnect()}},880)
+},{threshold:[0,.65]});
+observe.observe(studio);
 function resize(){
  const narrow=desktop.matches&&phone;
- const ratio=frame.clientHeight/844;
- host.style.cssText=narrow?'width:390px;height:844px;transform-origin:top left;transform:scale('+ratio+')':'';
+ const scale=narrow?Math.min(1,frame.clientWidth/285):1;
+ host.style.cssText=narrow?'width:'+frame.clientWidth/scale+'px;height:'+frame.clientHeight/scale+'px;transform-origin:top left;transform:scale('+scale+')':'';
+ meter()
 }
 function device(narrow){
+ if(phone===narrow)return;cancelAnimationFrame(offset);frame.style.width="";
+ const mark=remember();stopScroll();menuOpen(false);
+ const from=frame.offsetWidth;
  phone=narrow;press($('desktop'),!phone);press($('handset'),phone);
- canvas.classList.toggle('mobileView',phone);resize();
- if(!matchMedia('(prefers-reduced-motion:reduce)').matches)frame.animate([{opacity:.65,transform:'scale(.96)'},{opacity:1,transform:'none'}],{duration:300});
+ canvas.classList.toggle('mobileView',phone);resize();restore(mark);
+ const to=frame.offsetWidth;
+ if(!reduced.matches){
+ const start=performance.now();
+ cancelAnimationFrame(offset);
+ function reflow(now){
+ const t=Math.min(1,(now-start)/490),ease=(1-Math.cos(Math.PI*t))/2;
+ frame.style.width=t===1?'':(from+(to-from)*ease)+'px';resize();restore(mark);
+ if(t<1)offset=requestAnimationFrame(reflow)
+ }
+ offset=requestAnimationFrame(reflow)
+ }
 }
 $('desktop').onclick=()=>device(false);$('handset').onclick=()=>device(true);
 new ResizeObserver(resize).observe(frame);
