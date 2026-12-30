@@ -237,7 +237,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .scope8 p,.roi8 p,.math8{font-size:16px;line-height:1.45}
 .line8 p{grid-column:2/3;margin:0;max-width:490px}
 .total8,.metrics8{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-.total8{margin-top:20px;font-weight:bold}.total8 b{font-size:32px;letter-spacing:-.03em}.scope8>p{margin-top:6px;max-width:640px}
+.total8{margin-top:20px;font-weight:bold}.total8 b{font-size:32px;letter-spacing:-.03em}
+@media(min-width:961px){
+ .total8{align-items:baseline;margin-top:24px;font-size:clamp(24px,1.9vw,28px);line-height:1.15;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+ .total8 b{font-size:clamp(32px,2.5vw,36px)}
+ .scope8>.total8+p{margin-top:12px}
+}.scope8>p{margin-top:6px;max-width:640px}
 .roi8{background:#0245ee;color:white;border-radius:16px;padding:clamp(24px,3vw,48px);display:flex;flex-direction:column}
 .roi8 p{color:#eff4ff;margin:12px 0 0;max-width:540px}.roi8 .inputs{margin-top:20px}.roi8 .inputs label{font-size:18px;grid-template-columns:1fr 128px}.roi8 input{color:#202e48;font-size:18px;font-weight:bold;border:none;padding:10px 14px}
 .roi8 .hint8{margin:6px 0 22px}.roi8 output{display:block;border-top:1px solid #ffffff61;padding:22px 0;margin-top:auto;min-height:150px;overflow-wrap:anywhere}
@@ -712,8 +717,8 @@ function nudge(){
  if(reduced.matches)return;
  const start=performance.now();
  function step(now){
- const t=Math.min(1,Math.max(0,(now-start-760)/650));
- main.scrollTop=Math.min(main.clientHeight*.14,52)*(1-Math.cos(t*Math.PI))/2;
+ const t=Math.min(1,Math.max(0,(now-start-820)/920));
+ main.scrollTop=Math.min(main.clientHeight*.06,20)*(1-Math.cos(2*t*Math.PI))/2;
  if(t<1)scroller=requestAnimationFrame(step)
  }
  scroller=requestAnimationFrame(step)
