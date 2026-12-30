@@ -437,44 +437,136 @@ main #faq{padding-top:0}
 #check .lead16{max-width:740px}
 @media(max-width:840px){.osprices{grid-template-columns:1fr;gap:16px;margin-top:24px}.osprices .btn{width:100%}.route16{margin-top:24px}.osdialog article{min-height:0}.osdialog article p:first-child{max-width:96%;margin-bottom:20px}.osname{margin-bottom:16px}}
 @media(max-width:480px){#routes button{padding-inline:9px;flex:auto}.hero h1{font-size:clamp(28px,8.6vw,36px)}}
+</style><style>.perks,.techgrid,.modelgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.perks{padding-block:36px}
+.perks div{display:flex;align-items:center;gap:15px;font-weight:700;font-size:var(--sub);line-height:1.15}
+.perks svg{flex:none;color:var(--b)}
+#channel{font:inherit;color:inherit;border:none;background:white;min-height:38px;cursor:pointer;padding-right:4px}
+.studio .choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+.studio .choices button:nth-child(n){grid-column:auto;min-width:0;padding-inline:2px}
+.studio:not([data-channel="ChatGPT"]) .reply i svg{display:none}
+.studio[data-channel=Claude] .reply i{background:#bf5834}
+.studio[data-channel=Claude] .reply i:after{content:"✳";color:white;font-size:24px}
+.studio[data-channel=Claude] .query{background:#f8eae3}
+.studio[data-channel=Telegram] .reply i{background:#167bb4}
+.studio[data-channel=Telegram] .reply i:after{content:"➤";color:white;transform:rotate(-30deg)}
+.studio[data-channel=Telegram] .query{background:#def6d6}
+#tasks,#models,#economy{background:var(--ice)}
+#tasks .osdialog{background:white}
+#tasks #routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px}
+#routes button{padding-inline:6px}
+#speed a,#launch a{color:var(--b);font-weight:700}
+.timegrid>div{display:grid;grid-template-columns:1fr 1.15fr 1.2fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--l);font-size:clamp(16px,1.2vw,20px);line-height:1.35}
+.timegrid>div>:last-child{color:#003fc7}
+.timegrid>div:first-child{padding-top:0}
+#connect .pair{align-items:center}
+.messenger{border-radius:18px;background:radial-gradient(ellipse at 80% 10%,#729eff,transparent 55%),linear-gradient(145deg,#043ada,#0055ff);padding:32px 12px}
+.telegramPhone{max-width:324px;margin:auto;background:#dceaf4;border:6px solid #102251;border-radius:36px;overflow:hidden;box-shadow:0 20px 60px #00248466}
+.bot{padding:14px 0;text-align:center;line-height:1.25;font-size:14px;background:white;color:#586577}
+.bot b{display:block;font-size:18px;color:#162544}
+#thread{height:385px;overflow:auto;padding:10px 12px;font-size:16px;line-height:1.28;scrollbar-width:thin}
+#thread p{background:white;padding:10px 12px;max-width:89%;margin:8px 0;border-radius:14px 14px 14px 3px;color:#122237}
+#thread p:nth-child(odd){margin-left:auto;background:#e4ffdc;border-radius:14px 14px 3px 14px}
+#thread img{width:100%;height:130px;object-fit:cover;border-radius:8px;display:block;margin-bottom:8px}
+#nextMessage{width:calc(100% - 24px);margin:10px 12px 14px;border-radius:30px;padding-inline:8px}
+.modelgrid{grid-template-columns:repeat(3,1fr)}
+.modelgrid,.techgrid{margin-top:36px}
+.modelgrid article,.techgrid article{border-top:2px solid var(--b);padding:20px 0 0}
+.modelgrid p,.techgrid p{font-size:clamp(16px,1.25vw,20px);line-height:1.44;color:#505665;margin-top:12px}
+#workflow{background:white}
+#stack,.calcbox{background:var(--b);color:white}
+#stack :is(p,h2,h3){color:white}
+.techgrid article{border-color:#ffffff70}
+.techgrid h3,.modelgrid h3{font-size:clamp(21px,1.9vw,32px);letter-spacing:-.025em}
+.steps2{counter-reset:stage}
+.steps2 details{counter-increment:stage}
+.steps2 summary{justify-content:start;gap:14px;display:flex;align-items:center}
+.steps2 summary:before{content:"0"counter(stage);color:var(--b)}
+.steps2 summary:after{margin-left:auto}
+main section#price{padding-top:0}
+.calcbox{border-radius:16px;padding:clamp(20px,3vw,48px)}
+#figures label{display:grid;grid-template-columns:1fr minmax(108px,30%);gap:12px;align-items:center;margin-bottom:14px;font-weight:600;line-height:1.22}
+#figures input{width:100%;min-width:0;min-height:46px;color:#162030;border:none;padding:10px;border-radius:4px;font-size:18px}
+#results{margin-top:26px;padding:24px 0;border-top:1px solid #ffffff66;display:flex;gap:12px 28px;flex-wrap:wrap;font-size:17px}
+#results b{display:block;font-size:clamp(24px,2.3vw,40px);line-height:1.2;margin-top:6px;overflow-wrap:anywhere}
+#results small{width:100%;font-size:16px;overflow-wrap:anywhere}
+#restore2{color:white;border-bottom:1px dotted white;font-size:16px;padding-block:6px}
+#economy .note{font-weight:400;font-size:17px}
+main section#faq{padding-top:clamp(48px,6vw,80px)}
+@media(max-width:1100px){.techgrid,.perks{grid-template-columns:1fr 1fr}.timegrid>div{gap:12px}}
+@media(max-width:960px){#tasks #routes{display:flex;flex-wrap:wrap;max-width:none}#tasks #routes button{padding-inline:14px}.timegrid>div{padding:14px 0}.modelgrid{grid-template-columns:1fr}.osdialog article{min-height:0}}
+@media(max-width:680px){.perks{gap:20px 12px;padding-block:26px}.perks div{font-size:16px;gap:8px}.perks svg{width:24px}.timegrid>div{grid-template-columns:1fr 1fr}.timegrid b:first-child{display:none}.timegrid strong{grid-column:1/-1}.techgrid{grid-template-columns:1fr}#tasks #routes{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}#tasks #routes button{padding-inline:2px;font-size:16px}.messenger{padding-block:20px}.calcbox{padding:20px 16px}#figures label{font-size:16px;grid-template-columns:1fr 100px}#results{font-size:16px;gap:16px}.steps2 summary{gap:9px}}
+@media(max-width:380px){.talk .rail>svg{display:none}#tasks #routes{grid-template-columns:1fr 1fr}#figures label{grid-template-columns:1fr}#results b{font-size:22px}.perks div{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){#thread p:nth-last-child(-n+2),.osdialog article,.steps2 details[open] p{animation:show2 .32s ease-out}@keyframes show2{from{opacity:0;transform:translateY(8px)}}}
+.hero h1{line-height:1.05}
+#demo .reply i{display:grid;place-items:center}
+#demo .reply i svg{max-width:100%}
+#thread img{height:165px}
+@media(max-width:380px){#thread img{height:130px}#nextMessage{font-size:15px}}
 </style></head><body><header class="w bar"><a class="logo" href="https://relevant.ru/"><img src="https://relevant.ru/images/logo.svg" alt="Relevant" width="140" height="36"></a><nav><a href="https://relevant.ru/about/">О компании</a><a href="https://relevant.ru/services/">Услуги</a><a href="https://relevant.ru/cases/">Кейсы</a><a href="https://relevant.ru/news/">Новости</a><a href="https://relevant.ru/contacts/">Контакты</a></nav><a class="phone" href="tel:+74994000868">+7 499 400-08-68</a><a class="btn" href="https://relevant.ru/discuss/">Обсудить проект</a></header>
-<main><section class="hero"><video src="../ai-editor/wave.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" id="heroWave"></video><div class="w"><div class="osname">Relevant OS</div><h1>Управляйте сайтом<br>через ИИ</h1><p>Опишите задачу в чате. Ассистент соберёт страницу из блоков вашего сайта в стиле компании. Вы проверите результат и решите, когда его опубликовать.</p><div class="flex"><a class="btn" href="#demo">Попробовать в действии</a><a class="btn outline" href="#price">Стоимость внедрения</a></div></div></section><section id="demo" class="tint"><div class="w"><h2>Как меняется сайт по вашему запросу</h2>
-<div class="studio"><div class="talk"><div class="rail"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 1-2Z M8 9h9 M8 13h5"/></svg>Чат с ChatGPT<button id="resetHotel" hidden>Начать заново</button></div>
-<div class="choices" role="group" aria-label="Выберите задачу"><button>Изменить цену</button><button>Заменить фото</button><button>Добавить блок</button><button>Новая услуга</button><button>Кейс</button></div>
-<div class="dialogue" aria-live="polite" aria-atomic="true"><div class="query" id="query"></div><div class="reply"><i><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>OpenAI</title><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></i><div><strong>ChatGPT</strong><div id="reply"></div></div></div></div></div>
+<main><section class="hero"><video src="../ai-editor/wave.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" id="heroWave"></video><div class="w"><div class="osname">Relevant OS</div><h1>Управляйте сайтом<br>через ИИ</h1><p>Запускайте акции, собирайте кейсы и обновляйте цены без очереди к разработчикам. Опишите задачу в чате, проверьте страницу в стиле компании и решите, когда её опубликовать.</p><div class="flex"><a class="btn" href="#demo">Попробовать в действии</a><a class="btn outline" href="#launch">Как запустить</a></div></div></section><div class="w perks"><div><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 5h16v12H9l-5 4z M8 9h8 M8 13h5"/></svg>Задачи в чате</div><div><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 4h18v6H3z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Ваши шаблоны</div><div><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16 M13 5l7 7-7 7 M4 5h4 M4 19h4"/></svg>Правки без кода</div><div><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6z M8 12l3 3 5-6"/></svg>Контроль публикации</div></div><section id="demo" class="tint"><div class="w"><h2>Как меняется сайт по вашему запросу</h2>
+<div class="studio"><div class="talk"><div class="rail"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 1-2Z M8 9h9 M8 13h5"/></svg><select id="channel" aria-label="Пример диалога"><option>ChatGPT</option><option>Claude</option><option>Telegram</option></select><button id="resetHotel" hidden>Начать заново</button></div>
+<div class="choices" role="group" aria-label="Выберите задачу"><button>Изменить цену</button><button>Заменить фото</button><button>Добавить блок</button><button>Новая услуга</button><button>Кейс</button><button>Акция</button></div>
+<div class="dialogue" aria-live="polite" aria-atomic="true"><div class="query" id="query"></div><div class="reply"><i><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>OpenAI</title><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></i><div><strong id="agentName">ChatGPT</strong><div id="reply"></div></div></div></div></div>
 <div class="result"><div class="rail"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v16H3Z M3 9h18 M8 9v11"/></svg>Страница отеля<div class="devices"><button id="desktop" aria-label="Компьютер" title="Компьютер" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4h20v13H2z M12 17v4 M7 21h10"/></svg></button><button id="handset" aria-label="Телефон" title="Телефон" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 2h10q1 0 1 1v18q0 1-1 1H7q-1 0-1-1V3q0-1 1-1 M11 19h2"/></svg></button></div></div>
-<div class="canvas" id="canvas"><div class="frame"><div class="hotel"></div></div></div></div></div></div></section><section id="tasks"><div class="w pair"><div><h2>Что можно поручить Relevant OS</h2>
-<p>Задайте цель и приложите материалы. Ассистент использует ваши шаблоны, а вы выбираете, что оставить или изменить.</p>
+<div class="canvas" id="canvas"><div class="frame"><div class="hotel"></div></div></div></div></div></div></section><section id="speed"><div class="w pair"><div><h2>Что ускоряет выпуск страницы</h2><p>Когда шаблон готов, редактор сам собирает черновик и сразу видит правки. Не приходится ждать, пока дизайнер подготовит макет, а разработчик перенесёт его на сайт.</p><p><a href="#economy">Рассчитать экономию →</a></p></div>
+<div class="timegrid"><div><b>Задача</b><b>Вручную</b><b>В Relevant OS</b></div>
+<div><strong>Поменять цены</strong><span>Найти и обновить каждую карточку</span><span>Приложить прайс и сверить изменения</span></div>
+<div><strong>Выпустить кейс</strong><span>Перенести слайды в шаблон по блокам</span><span>Получить черновик из презентации</span></div>
+<div><strong>Запустить акцию</strong><span>Править страницу и каталог по очереди</span><span>Задать скидку одним сообщением</span></div></div></div></section>
+<section id="tasks"><div class="w pair"><div><h2>Один инструмент для всей команды</h2>
+<p>Разные отделы работают с контентом по общим правилам. Выберите отдел, чтобы посмотреть пример задачи.</p>
 <div id="routes" class="tabs" role="group" aria-label="Задачи команды">
 <button aria-pressed="true" aria-controls="market">Маркетинг</button>
 <button aria-pressed="false" aria-controls="editor">Редакция</button>
-<button aria-pressed="false" aria-controls="product">Продажи</button>
+<button aria-pressed="false" aria-controls="product">Продажи</button><button aria-controls="seo" aria-pressed="false">SEO</button><button aria-controls="hr" aria-pressed="false">HR</button><button aria-controls="pr" aria-pressed="false">PR</button>
 </div></div>
 <div aria-live="polite" class="osdialog">
 <article id="market"><p>Собери страницу летней акции по этому брифу. Возьми фото из папки проекта и добавь форму записи.</p><h3>Страница акции</h3><p>Обложка с предложением, сроки акции, условия участия и действующая форма сайта. Перед запуском проверьте даты и отправку заявки.</p></article>
 <article id="editor" hidden><p>Сделай из презентации кейс для сайта. Добавь цитату заказчика и покажи результаты в трёх цифрах.</p><h3>Кейс из презентации</h3><p>Задача, ход работы, фотографии и результаты в оформлении других кейсов. Редактор сверяет цифры и согласует цитату с заказчиком.</p></article>
-<article id="product" hidden><p>Замени цены в разделе услуг по новому прайсу. Покажи все страницы, где изменились суммы.</p><h3>Обновлённые тарифы</h3><p>Карточки услуг и таблицы с новыми ценами. Ответственный сотрудник сверяет изменения с прайсом перед публикацией.</p></article>
+<article id="product" hidden><p>Замени цены в разделе услуг по новому прайсу. Покажи все страницы, где изменились суммы.</p><h3>Обновлённые тарифы</h3><p>Карточки услуг и таблицы с новыми ценами. Ответственный сотрудник сверяет изменения с прайсом перед публикацией.</p></article><article id="seo" hidden><p>Обнови заголовки и описания страниц летних туров. Сохрани адреса и цены.</p><h3>Правки для поиска</h3><p>Редактор сверяет старые и новые заголовки, проверяет описания и отправляет изменения на согласование.</p></article><article id="hr" hidden><p>Создай вакансию администратора по описанию. Добавь график и форму отклика.</p><h3>Страница вакансии</h3><p>Обязанности, требования и условия работы в шаблоне карьерного раздела. HR проверяет контакты и адрес получения откликов.</p></article><article id="pr" hidden><p>Подготовь новость об открытии террасы. Добавь фото и цитату управляющего из пресс-релиза.</p><h3>Новость для прессы</h3><p>Обложка, цитата и галерея. PR-менеджер проверяет подписи к фотографиям и дату публикации.</p></article></div></div></section><section id="connect"><div class="w pair"><div><h2>Можно ли работать через Telegram?</h2><p>Если команда обсуждает задачи в мессенджере, рассмотрим подключение бота. Например, менеджер отправляет условия тура, получает черновик и передаёт его на проверку.</p><p>Возможность подключения и права бота проверим для вашего проекта до запуска.</p></div>
+<div class="messenger"><div class="telegramPhone"><div class="bot"><b>Relevant OS</b>бот в Telegram</div><div id="thread" aria-live="polite"></div><button class="btn" id="nextMessage">Добавить поздний выезд</button></div></div></div></section>
+<section id="models"><div class="w"><h2>С каким ИИ работать</h2><p class="lead16">В редакции Relevant мы использовали ChatGPT. Если у компании уже есть другой ассистент, проверим, может ли он работать с файлами сайта и выполнять нужные действия.</p>
+<div class="modelgrid">
+<article><h3>ChatGPT и Codex</h3><p>В чате редактор собрал кейс по правилам нашего сайта. Для работы с файлами проекта рассмотрим Codex.</p></article>
+<article><h3>Claude и DeepSeek</h3><p>Проверим сценарий с Claude Code или возможность подключить DeepSeek через программный интерфейс.</p></article>
+<article><h3>Яндекс и GigaChat</h3><p>Если вы используете Алису, YandexGPT или GigaChat, уточним доступные инструменты и требования к передаче данных.</p></article>
 </div></div></section>
 <section id="workflow" class="tint"><div class="w"><h2>От сообщения до публикации</h2>
-<p class="lead16">Вот как редактор выпускает новый кейс на сайте, исходники которого хранятся в GitHub.</p>
+<p class="lead16">Пример работы через локальную копию сайта. Файлы и история изменений хранятся в GitHub. Кто может публиковать страницы, решает владелец проекта.</p>
 <div class="route16">
 <article><b>01</b><h3>Открывает копию сайта</h3><p>Мы настраиваем проект на компьютере редактора. Перед началом работы он загружает последнюю версию сайта.</p></article>
 <article><b>02</b><h3>Ставит задачу в чате</h3><p>Прикладывает презентацию и описывает задачу. Ассистент собирает черновик из готовых блоков в рабочей копии.</p></article>
 <article><b>03</b><h3>Проверяет страницу</h3><p>Открывает черновик в браузере, смотрит, как он выглядит на телефоне и компьютере. Просит внести правки в том же чате.</p></article>
 <article><b>04</b><h3>Выпускает кейс</h3><p>Отправляет изменения на согласование через GitHub. Если владелец разрешил прямую публикацию, редактор может обновить сайт сам.</p></article>
 </div></div></section>
-<section class="case"><div class="w pair"><div><h2>Как редактор Relevant собрал кейс в ChatGPT</h2><p>У редактора были запись звонка, примеры заявок из Telegram и расчёт стоимости голосового ассистента. Нужно было показать путь от разговора с клиентом до назначения экипажа.</p><p>Мы описали правила сборки страниц Relevant. Редактор собрал в чате статью с записью разговора, этапами работы и расчётом затрат. Проверил её на локальной копии и внёс правки до публикации.</p><a class="btn" href="https://relevant.ru/cases/ai-call-assistant/" target="_blank" rel="noopener">Посмотреть готовую страницу</a></div>
+<section class="case"><div class="w pair"><div><h2>Как мы собрали кейс Relevant в ChatGPT</h2><p>У редактора были запись звонка, примеры заявок из Telegram и расчёт стоимости голосового ассистента. Нужно было показать путь от разговора с клиентом до назначения экипажа.</p><p>Мы описали правила сборки страниц Relevant. Редактор собрал в чате статью с записью разговора, этапами работы и расчётом затрат. Проверил её на локальной копии и внёс правки до публикации. В готовом кейсе можно послушать звонок и увидеть, как он превращается в заявку.</p><a class="btn" href="https://relevant.ru/cases/ai-call-assistant/" target="_blank" rel="noopener">Посмотреть готовую страницу</a></div>
 <div class="casepic"><div class="logotype"><img src="https://relevant.ru/images/logo.svg" alt="Relevant" width="140" height="36"></div><h3>Как принимать звонки, когда экипажи <span>на выезде</span></h3><div class="wave" aria-hidden="true"><i style="height:10%"></i><i style="height:14%"></i><i style="height:32%"></i><i style="height:43%"></i><i style="height:15%"></i><i style="height:10%"></i><i style="height:23%"></i><i style="height:50%"></i><i style="height:78%"></i><i style="height:48%"></i><i style="height:28%"></i><i style="height:66%"></i><i style="height:90%"></i><i style="height:64%"></i><i style="height:19%"></i><i style="height:41%"></i><i style="height:56%"></i><i style="height:21%"></i><i style="height:11%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:16%"></i><i style="height:23%"></i><i style="height:66%"></i><i style="height:92%"></i><i style="height:39%"></i><i style="height:64%"></i><i style="height:32%"></i><i style="height:12%"></i><i style="height:21%"></i><i style="height:44%"></i><i style="height:53%"></i><i style="height:23%"></i><i style="height:8%"></i><i style="height:8%"></i><i style="height:12%"></i><i style="height:18%"></i><i style="height:27%"></i><i style="height:44%"></i><i style="height:87%"></i><i style="height:49%"></i><i style="height:20%"></i><i style="height:40%"></i><i style="height:29%"></i><i style="height:10%"></i><i style="height:19%"></i><i style="height:41%"></i><i style="height:66%"></i><i style="height:39%"></i><i style="height:12%"></i><i style="height:14%"></i><i style="height:21%"></i><i style="height:67%"></i><i style="height:91%"></i><i style="height:48%"></i><i style="height:25%"></i><i style="height:37%"></i><i style="height:16%"></i><i style="height:11%"></i><i style="height:9%"></i></div><div class="facts"><span><b>4</b> экипажа</span><span><b>600</b> звонков для анализа</span><span><b>24/7</b> приём заявок</span></div></div></div></section><section id="materials"><div class="w pair"><div><h2>Как мы готовим сайт к работе с ИИ</h2><p>Внедряем Relevant OS под ключ. От вас нужны пример задачи, материалы и сотрудник, который примет первую страницу. Подготовку сайта и настройку инструментов берём на себя.</p></div>
 <div class="rows">
 <article><h3>Собираем библиотеку блоков</h3><p>Разбираем страницы сайта на повторяющиеся элементы. Готовим обложки, галереи, таблицы и формы. Проверяем каждый блок на компьютере и телефоне.</p></article>
 <article><h3>Закрепляем правила бренда</h3><p>Описываем шрифты, цвета, сетку и стиль текста. Если брендбука нет, вместе выбираем эталонные страницы и по ним составляем правила для ассистента.</p></article>
 <article><h3>Настраиваем рабочую среду</h3><p>Подключаем ассистента к проекту, задаём права доступа и настраиваем предпросмотр. Вместе с редактором выпускаем первую страницу и передаём инструкции команде.</p></article>
 </div></div></section>
-<section class="tint"><div class="w"><h2>Что защищает сайт от ошибок</h2><div class="three security"><article><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><h3>Права доступа</h3><p>Владелец определяет, кто видит исходники, редактирует раздел и выпускает страницы. Проверим эти права до начала работы.</p></article><article><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4z M8 12l3 3 5-6"/></svg><h3>Согласование</h3><p>До публикации посетители видят прежнюю версию сайта. Для важных разделов можно оставить обязательную проверку вторым сотрудником.</p></article><article><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7 M3 4v7h7 M12 7v6l4 2"/></svg><h3>Возврат версии</h3><p>Проверим восстановление на тестовой странице и покажем, как отменить изменение после публикации.</p></article></div></div></section><section id="price"><div class="w"><h2>Сколько стоит внедрение</h2><p class="lead16">До старта согласуем стоимость запуска под ключ и ежемесячные расходы на работу сайта и ИИ. Подбор сервисов и настройку берём на себя.</p>
+<section id="stack"><div class="w"><h2>На чём строится сайт</h2><p class="lead16">Подберём технологии под проект. Начнём с проверки кода сайта, способа хранения материалов и порядка публикации.</p>
+<div class="techgrid">
+<article><h3>React + Next.js</h3><p>Из повторяемых компонентов собираются страницы. Одни и те же карточки, формы и галереи можно использовать в разных разделах.</p></article>
+<article><h3>Payload CMS</h3><p>Вариант для команд, которым нужна ещё и административная панель. В ней можно управлять материалами, черновиками и доступами.</p></article>
+<article><h3>GitHub</h3><p>Хранит исходники и историю изменений. Команда может сравнить версии и проверить правки перед выпуском.</p></article>
+<article><h3>API и MCP</h3><p>Возможные способы дать ассистенту доступ к инструментам проекта. Например, разрешить создание черновиков без права публикации.</p></article>
+</div></div></section>
+<section class="tint"><div class="w"><h2>Вы контролируете изменения</h2><div class="three security"><article><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><h3>Права доступа</h3><p>Владелец определяет, кто видит исходники, редактирует раздел и выпускает страницы. Проверим эти права до начала работы.</p></article><article><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3h16v18H4z M8 12l3 3 5-6"/></svg><h3>Согласование</h3><p>До публикации посетители видят прежнюю версию сайта. Для важных разделов можно оставить обязательную проверку вторым сотрудником.</p></article><article><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7 M3 4v7h7 M12 7v6l4 2"/></svg><h3>Возврат версии</h3><p>Проверим восстановление на тестовой странице и покажем, как отменить изменение после публикации.</p></article></div></div></section><section id="launch"><div class="w pair"><div><h2>Как запустить Relevant OS</h2><p>Начнём с одной задачи, которую ваша команда решает регулярно. После проверки сайта согласуем сроки, стоимость и критерии приёмки.</p><p><a href="#price">Сколько стоит внедрение →</a></p></div><div class="steps2">
+<details open><summary>Знакомимся с задачей</summary><p>Вы показываете, например, как сейчас публикуете кейс. Выбираем первую страницу и фиксируем, сколько времени занимает работа.</p></details>
+<details><summary>Проверяем сайт</summary><p>Смотрим, какие блоки можно использовать сразу, где хранятся исходники и кто выпускает обновления. Составляем план и смету.</p></details>
+<details><summary>Готовим дизайн-систему</summary><p>Описываем компоненты, правила их сочетания и адаптивную вёрстку. Согласуем эталонную страницу.</p></details>
+<details><summary>Подключаем ассистента</summary><p>Настраиваем рабочую среду, инструкции и разрешённые действия. Определяем, какие данные можно передавать модели.</p></details>
+<details><summary>Проверяем на реальном примере</summary><p>Собираем страницу из ваших материалов. Проверяем текст, ссылки, мобильную версию и восстановление. Сравниваем время с исходным процессом.</p></details>
+<details><summary>Запускаем и обучаем команду</summary><p>Редактор самостоятельно готовит следующую страницу и проходит согласование. Передаём инструкции и доступы ответственным сотрудникам.</p></details>
+</div></div></section>
+<section id="price" class="cost2"><div class="w"><h2>Сколько стоит внедрение</h2><p class="lead16">До старта согласуем стоимость запуска под ключ и ежемесячные расходы на работу сайта и ИИ. Подбор сервисов и настройку берём на себя.</p>
 <div class="osprices">
 <article><h3>Внедрение на готовом сайте</h3><strong>от 30 000 ₽</strong>
 <p>Предварительная оценка для одного раздела, если уже есть библиотека блоков, предпросмотр и история версий.</p>
-<ul><li>Подключим ассистента и опишем правила сборки.</li><li>Настроим проверку и публикацию страниц.</li><li>Обучим редактора на реальной задаче.</li></ul>
+<ul><li>Подключим ассистента и опишем правила сборки.</li><li>Настроим доступы, предпросмотр и публикацию.</li><li>Обучим редактора на реальной задаче.</li></ul>
 <a class="btn" href="https://relevant.ru/discuss/">Обсудить внедрение</a></article>
 <article><h3>Новый сайт с Relevant OS</h3><strong>По смете</strong><p>Спроектируем сайт под задачи команды. Сразу заложим возможность создавать и обновлять страницы через ИИ.</p>
 <ul><li>Разработаем дизайн и адаптивные блоки.</li><li>Подготовим сайт, ассистента и доступы.</li><li>Запустим сайт и передадим его вашей команде.</li></ul>
@@ -482,15 +574,20 @@ main #faq{padding-top:0}
 </div>
 <div class="osnote"><h3>Если сайт нужно доработать</h3><p>Проверим, можно ли начать с одного раздела и сохранить действующий сайт. Согласуем объём модернизации и включим все необходимые работы в общую смету до старта.</p></div>
 </div></section>
+<section id="economy"><div class="w pair"><div><h2>Когда окупится внедрение</h2><p>Подставьте свои данные. Учитывайте только расходы, от которых действительно сможете отказаться. Если договор с подрядчиком останется прежним, освобождённые часы не дадут денежной экономии.</p><p class="note">Начальные значения приведены для примера. В новые расходы включите работу редактора, сервисы ИИ и обслуживание.</p></div>
+<div class="calcbox"><div id="figures">
+<label>Страниц в месяц<input type="number" min="0" step="1" max="100000" value="4" inputmode="numeric"></label>
+<label>Текущая стоимость страницы, ₽<input type="number" min="0" step="any" max="100000000" value="5000" inputmode="decimal"></label>
+<label>Новые расходы в месяц, ₽<input type="number" min="0" step="any" max="1000000000" value="5000" inputmode="decimal"></label>
+<label>Внедрение, ₽<input type="number" min="0" step="any" max="1000000000" value="30000" inputmode="decimal"></label>
+</div><div id="results" role="status"></div><button type="button" id="restore2">Вернуть пример</button></div></div></section>
 <section id="faq"><div class="w pair"><h2>Вопросы и ответы</h2><div>
 <details><summary>Чем Relevant OS отличается от обычного чата?</summary><p>В чате можно подготовить текст. В настроенном проекте ассистент получает доступ к разрешённым файлам и блокам сайта, собирает из них страницу и показывает её до публикации.</p></details>
-<details><summary>Какие технологии подходят для внедрения?</summary><p>Для новых проектов рассматриваем React и Next.js. Если редакции нужна административная панель, можно использовать Payload CMS. Для существующего сайта проверим структуру компонентов, хранение контента и процесс публикации. Совместимость подтвердим после проверки.</p></details>
 <details><summary>Редактору нужно уметь программировать?</summary><p>Для работы с готовыми блоками достаточно описать задачу и проверить результат. Покажем, как открыть проект, обновить копию сайта и отправить правки. Для новых функций и сложных интеграций потребуется разработчик.</p></details>
-<details><summary>Какую нейросеть можно использовать?</summary><p>В Relevant редактор работал с ChatGPT. Для вашего проекта подберём инструмент с доступом к нужным файлам и действиям. Если в компании уже используют Claude или другую модель, проверим, можно ли работать через неё.</p></details>
-<details><summary>Где хранятся материалы и что видит ИИ?</summary><p>В варианте с GitHub файлы и история изменений хранятся в репозитории, а рабочая копия — на компьютере редактора. Внешний сервис может получать текст запроса, вложения и фрагменты проекта. До подключения согласуем доступы, условия хранения и список разрешённых материалов.</p></details>
+<details><summary>Что останется у команды после запуска?</summary><p>Передадим согласованные шаблоны, инструкции для ассистента и примеры запросов. Покажем, как обновлять копию проекта и как вернуться к предыдущей версии.</p></details><details><summary>Где хранятся материалы и что видит ИИ?</summary><p>В варианте с GitHub файлы и история изменений хранятся в репозитории, а рабочая копия — на компьютере редактора. Внешний сервис может получать текст запроса, вложения и фрагменты проекта. До подключения согласуем доступы, условия хранения и список разрешённых материалов.</p></details>
 <details><summary>Нужно ли самостоятельно покупать сервисы?</summary><p>Подбор инструментов и настройку берём на себя. До старта согласуем, какие корпоративные аккаунты можно использовать и какие расходы на ИИ и инфраструктуру включить в обслуживание.</p></details>
 </div></div></section>
-<section id="check" class="soft last"><div class="w"><div><h2>Что вы хотели бы поручить ИИ?</h2><p class="lead16">Расскажите об одной регулярной задаче и приложите ссылку на сайт, если он уже есть. Предложим вариант внедрения и оценим запуск.</p></div><a href="https://relevant.ru/discuss/" class="btn">Оставить заявку</a></div></section>
+<section id="check" class="soft last"><div class="w"><div><h2>Покажем, как Relevant OS может работать на вашем сайте</h2><p class="lead16">Оставьте в комментарии ссылку на сайт и одну регулярную задачу. Предложим сценарий внедрения, оценим сроки и стоимость запуска.</p></div><a href="https://relevant.ru/discuss/" class="btn">Обсудить мой проект</a></div></section>
 </main><footer class="w bar foot"><a href="https://relevant.ru/services/">Все услуги ↗</a><a href="https://relevant.ru/privacy/">Политика обработки данных</a><a href="tel:88003330421">8 800 333-04-21</a></footer>
 <script>const $=id=>document.getElementById(id),press=(el,v)=>el.setAttribute('aria-pressed',String(v));
 const opts=[...document.querySelectorAll('.choices button')];
@@ -703,7 +800,7 @@ cite{display:block;font:14px/1.5 Shore,sans-serif;margin-top:12px}
  .times{padding-block:7px;min-height:58px}
  .rate{min-height:64px;padding-block:6px}
 }
-</style><div class="wrap"><header><button class="logo" data-go="home"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 21a18 18 0 0 1 36 0"/><path d="M10 21a14 14 0 0 1 28 0"/><path d="M14 21a10 10 0 0 1 20 0"/><path d="M18 21a6 6 0 0 1 12 0"/><path d="M2 25q5 -4 11 0t11 0t11 0t11 0"/><path d="M2 30q5 -4 11 0t11 0t11 0t11 0"/><path d="M2 35q5 -4 11 0t11 0t11 0t11 0"/></svg>БЕРЕГ</button><div class="links"><button data-go="home">Дом</button><button data-go="services">Отдых</button><button data-go="meetings">Встречи</button><button data-go="gallery">Галерея</button></div><button class="hamb" aria-label="Меню отеля" aria-expanded="false"><span></span></button></header><div class="meter"><i></i></div><main tabindex="0" aria-label="Сайт отеля Берег"></main></div>`;
+.card .sale{background:#ffdf83;color:#123e31}.bottom s{font-size:.8em;font-weight:400;opacity:.7}.card .bottom>span:first-child:not(:last-child){font-size:inherit;line-height:1.4;white-space:normal}</style><div class="wrap"><header><button class="logo" data-go="home"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 21a18 18 0 0 1 36 0"/><path d="M10 21a14 14 0 0 1 28 0"/><path d="M14 21a10 10 0 0 1 20 0"/><path d="M18 21a6 6 0 0 1 12 0"/><path d="M2 25q5 -4 11 0t11 0t11 0t11 0"/><path d="M2 30q5 -4 11 0t11 0t11 0t11 0"/><path d="M2 35q5 -4 11 0t11 0t11 0t11 0"/></svg>БЕРЕГ</button><div class="links"><button data-go="home">Дом</button><button data-go="services">Отдых</button><button data-go="meetings">Встречи</button><button data-go="gallery">Галерея</button></div><button class="hamb" aria-label="Меню отеля" aria-expanded="false"><span></span></button></header><div class="meter"><i></i></div><main tabindex="0" aria-label="Сайт отеля Берег"></main></div>`;
 const main=root.querySelector('main'),find=q=>root.querySelector(q);
 const photos=[
  [canvas.style.getPropertyValue('--house').slice(4,-1),'Дом у реки'],
@@ -715,7 +812,7 @@ const requests=[
  ['Поставь на обложку вид с террасы.','Заменил фото дома на вид с террасы.','home'],
  ['Добавь заезд с 15:00 и выезд до 12:00.','Добавил время заезда и выезда под фото.','home'],
  ['Добавь тур на две ночи с завтраками за 18 000 ₽.','Добавил тур. В карточке есть программа.','services'],
- ['Оформи кейс. 24 коллеги, сессия в 10:00, ужин в 18:00.','Кейс с фото и программой уже во «Встречах».','case']];
+ ['Оформи кейс. 24 коллеги, сессия в 10:00, ужин в 18:00.','Кейс с фото и программой уже во «Встречах».','case'],['Сделай скидку 15% на завтрак и вечер для двоих.','Обновил цены в каталоге и на обеих страницах.','services']];
 const edits=new Set();
 let page='home',previous='home',shot=0,task=-1;
 photos.push(['../ai-editor/meeting.webp','Команда на террасе у реки']);
@@ -749,15 +846,18 @@ function extras(id){
  const next=group?(id==='dinner'?'retreat':'dinner'):(id==='breakfast'?'river':'breakfast');
  return quote+pics+'<div class="related"><button class="pill" data-go="'+(group?'meetings':'services')+'">'+(group?'Все встречи':'Варианты отдыха')+' →</button><button class="back" data-go="'+next+'">'+stories[next][0]+' ↗</button></div>'
 }
+function offer(id){return id==='spa'?'2 125 ₽':'1 275 ₽'}
 function story(id){
  const [title,deck,hero,parts,pic,heading,text]=stories[id];
- return `<article class="copy"><h1>${title}</h1><p>${deck}</p>${img(hero).replace('<img','<img class="lead"')}${parts.length?'<div class="cols">'+parts.map(([h,p])=>'<div><h2>'+h+'</h2><p>'+p+'</p></div>').join('')+'</div>':''}<div class="split">${img(pic)}<div><h2>${heading}</h2><p>${text}</p></div></div>${extras(id)}</article>`;
+ return `<article class="copy"><h1>${title}</h1><p>${edits.has(5)&&['breakfast','spa'].includes(id)?'Скидка 15% · '+deck.replace(/[12] 500 ₽/,offer(id)):deck}</p>${img(hero).replace('<img','<img class="lead"')}${parts.length?'<div class="cols">'+parts.map(([h,p])=>'<div><h2>'+h+'</h2><p>'+p+'</p></div>').join('')+'</div>':''}<div class="split">${img(pic)}<div><h2>${heading}</h2><p>${text}</p></div></div>${extras(id)}</article>`;
 }
 function card(id,i,title,details,price){
- return `<button class="card" data-go="${id}">${img(i)}${(id==='tour'||id==='case')?'<span class="badge">Новинка</span>':''}<span class="name">${title}</span><span class="desc">${details}</span><span class="bottom">${price}<span>↗</span></span></button>`;
+ const promo=edits.has(5)&&['breakfast','spa'].includes(id);
+ if(promo)price='<span><s>'+price+'</s> '+offer(id)+'</span>';
+ return `<button class="card" data-go="${id}">${img(i)}${promo?'<span class="badge sale">−15%</span>':(id==='tour'||id==='case')?'<span class="badge">Новинка</span>':''}<span class="name">${title}</span><span class="desc">${details}</span><span class="bottom">${price}<span>↗</span></span></button>`;
 }
 function services(){
- return `<div class="copy"><h1>Отдых <em>на берегу</em></h1><div class="cards">${edits.has(3)?card('tour',0,'Выходные у Волги','2 ночи для двоих с завтраками','18 000 ₽'):''}${card('breakfast',3,'Завтрак на террасе','С 8 до 11 утра для двоих','1 500 ₽')}${card('river',1,'Прогулка у реки','Час по лесной тропе','Включено')}${card('spa',4,'Вечер для двоих','Ванна и травяной чай','2 500 ₽')}${card('night',2,'Ночь у реки','Дом с террасой',money())}</div></div>`;
+ return `<div class="copy"><h1>${task===5?'Летняя <em>акция</em>':'Отдых <em>на берегу</em>'}</h1><div class="cards">${edits.has(3)?card('tour',0,'Выходные у Волги','2 ночи для двоих с завтраками','18 000 ₽'):''}${card('breakfast',3,'Завтрак на террасе','С 8 до 11 утра для двоих','1 500 ₽')}${card('river',1,'Прогулка у реки','Час по лесной тропе','Включено')}${card('spa',4,'Вечер для двоих','Ванна и травяной чай','2 500 ₽')}${card('night',2,'Ночь у реки','Дом с террасой',money())}</div></div>`;
 }
 function gallery(){
  main.innerHTML=`<div class="album"><div class="view"><div class="roll">${photos.slice(0,6).map((_,i)=>img(i)).join('')}</div><button id="prev" aria-label="Предыдущее фото">←</button><button id="next" aria-label="Следующее фото">→</button></div><div class="caption"><button id="back">← Назад</button><span aria-live="polite"></span><b></b></div><div class="film">${photos.slice(0,6).map((_,i)=>'<button>'+img(i)+'</button>').join('')}</div></div>`;
@@ -827,7 +927,8 @@ function nudge(){
 function transition(i,was){
  if(reduced.matches)return;
  const cover=find('.cover');
- if(i===0){
+ if(i===5){main.querySelectorAll('.sale').forEach((el,n)=>appear(el.closest('.card'),150+n*180))}
+ else if(i===0){
  const el=find('.rate strong'),start=performance.now();
  if(!was){
  const tick=now=>{
@@ -867,7 +968,7 @@ function go(id,action=false){
  root.querySelectorAll('.links button').forEach(el=>el.setAttribute('aria-current',String(el.dataset.go===active)));
  if(id==='gallery')gallery();
  else if(id==='home')main.innerHTML=house();
- else if(id==='services')main.innerHTML=services();
+ else if(id==='services'){main.innerHTML=services();if(edits.has(5)&&task===5){const grid=main.querySelector('.cards');grid.prepend(...grid.querySelectorAll('.card:has(.sale)'))}}
  else if(id==='meetings')main.innerHTML=meetings();
  else main.innerHTML=story(id);
  main.scrollTop=0;
@@ -954,5 +1055,37 @@ window.addEventListener('pageshow',playWave);
 document.addEventListener('pointerdown',playWave,{passive:true});
 if(!video.paused)video.classList.add('live');
 playWave();
+})();
+;(()=>{
+const select=$('channel');
+function channel(){
+ select.closest('.studio').dataset.channel=select.value;
+ $('agentName').textContent=select.selectedIndex===2?'Relevant OS':select.value;
+}
+select.onchange=channel;channel();
+const lines=['Добавь тур на две ночи с завтраками за 18 000 ₽.','Собрал страницу тура. Проверьте условия.','Добавь выезд до 16:00 без доплаты.','Обновил условия. Отправить редактору?','Да, на согласование.','Черновик у редактора. Гости пока видят прежний сайт.'];
+let phase=0;
+function showStep(){
+ $('thread').replaceChildren();
+ lines.slice(0,2+2*phase).forEach((line,i)=>{
+ const p=document.createElement('p');p.textContent=line;
+ if(i===1){const img=document.createElement('img');img.src='../ai-editor/breakfast.webp';img.alt='Завтрак на террасе';p.prepend(img)}
+ $('thread').append(p)
+ });
+ $('nextMessage').textContent=['Добавить поздний выезд','Отправить на проверку','Сначала'][phase];
+ $('thread').scrollTop=phase===0?0:$('thread').scrollHeight;
+}
+$('nextMessage').onclick=()=>{phase=(phase+1)%3;showStep()};showStep();
+const values=[...$('figures').querySelectorAll('input')],fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2})+' ₽';
+function update(){
+ const out=$('results'),[n,cost,monthly,setup]=values.map(i=>i.valueAsNumber);
+ if(values.some(i=>!i.value||!i.validity.valid)){out.textContent='Проверьте значения. Укажите целое число страниц и суммы от нуля.';return}
+ const delta=Math.round((n*cost-monthly)*100)/100;
+ if(delta<=0){out.textContent=delta===0?'Расходы не изменятся. Денежной экономии нет.':'Расходы вырастут на '+fmt(-delta)+' в месяц. При таких условиях экономии нет.';return}
+ const duration=Math.ceil(setup/delta*10)/10;
+ out.innerHTML='<div>Экономия в месяц<b>'+fmt(delta)+'</b></div><div>Окупаемость<b>'+(setup===0?'Сразу':duration>120?'Более 10 лет':duration===.1?'До 0,1 мес.':duration.toLocaleString('ru-RU')+' мес.')+'</b></div><small>'+fmt(n*cost)+' − '+fmt(monthly)+' = '+fmt(delta)+'</small>';
+}
+$('figures').oninput=update;$('restore2').onclick=()=>{values.forEach(i=>i.value=i.defaultValue);update()};update();
+document.querySelectorAll('.steps2 details').forEach(el=>el.name='launchStage');
 })();
 </script></body></html>
