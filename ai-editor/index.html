@@ -361,14 +361,8 @@ main section:not(.hero):not(#demo){padding-block:64px}
 .reply i{background:#111;color:#fff}.reply i svg{width:68%;height:68%;fill:currentColor}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:0;transition:opacity .65s;pointer-events:none}
 .hero video.live{opacity:1}.hero:after{pointer-events:none;z-index:0}.hero .w{position:relative;z-index:1}
-#motionToggle{position:absolute;bottom:22px;right:max(20px,calc((100vw - 1280px)/2));width:44px;height:44px;padding:0;color:white;border:1px solid #ffffffad;border-radius:50%;background:#123a7766;z-index:2;display:grid;place-items:center}
-#motionToggle:hover{background:#123a77}
-#motionToggle:after{content:"";height:14px;width:5px;border-inline:3px solid currentColor}
-#motionToggle[data-paused]:after{height:0;width:0;border:8px solid transparent;border-left:12px solid white;border-right:none;margin-left:3px}
 @media(max-width:960px){.hero video{object-position:76% bottom}}
 @media(max-width:600px){.hero video{height:76%;top:auto;object-position:83% bottom;mask-image:linear-gradient(transparent,#000 50%)}}
-@media(prefers-reduced-motion:reduce){.hero video,#motionToggle{display:none}}
-#motionToggle{right:max(var(--gutter),calc((100vw - 1920px)/2 + var(--gutter)))}
 @media(max-width:360px) and (max-height:600px){.canvas{height:178px}}
 /* Reading view for the hotel */
 html.reading,html.reading body{overflow:hidden}
@@ -436,17 +430,59 @@ html.reading,html.reading body{overflow:hidden}
  .openMenu .innnav{top:100%;right:0}
  #about,#gallery,#innmenu,#innnext,#innclose,#readClose{-webkit-tap-highlight-color:transparent}
 }
+.hero{background:#0245ee}
+.hero:before,.hero video{filter:saturate(2.18) hue-rotate(9deg)}
+.hero:after{background:linear-gradient(95deg,#0035d9d9,#0041e99c 37%,#0048ff22 77%)}
+@media(max-width:960px){.hero:after{background:linear-gradient(#003cead9,#0039dbcc 50%,#0046fa11 85%)}}
+#photos{background:#102d26;color:#fffaf0;border:0;padding:0;width:min(1150px,94vw);max-width:none;max-height:none;height:min(92dvh,920px);border-radius:16px;overflow:hidden;margin:auto;font:16px/1.4 Shore,sans-serif}
+#photos[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#photos::backdrop{background:#041510d9}
+#photos .mast{display:flex;align-items:center;justify-content:space-between;padding:12px 24px}
+#photos .brand{font-size:21px}
+#photos button{color:inherit;display:grid;place-items:center;min-width:46px;height:46px;border-radius:50%;border:1px solid #fff9;background:#11251e66;padding:0;touch-action:manipulation}
+#photos button svg{width:24px;height:24px}
+#photos .view{position:relative;overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;background:#081e19}
+#photos .view>button{position:absolute;top:50%;transform:translateY(-50%);left:20px;background:#0c261dbb}
+#photos #nextShot{left:auto;right:20px}
+#photos .roll{display:flex;height:100%}
+#photos .roll img{width:100%;height:100%;object-fit:contain;flex:none;pointer-events:none}
+#photos .film{display:flex;justify-content:center;gap:10px;padding:0 16px 20px}
+#photos .film button{border-radius:7px;width:86px;height:auto;aspect-ratio:1.55;min-width:0;border:0;opacity:.6}
+#photos .film img{border-radius:inherit;width:100%;height:100%;object-fit:cover}
+#photos .film button[aria-current=true]{opacity:1;outline:2px solid #fffaf0;outline-offset:2px}
+#photos .caption{display:flex;align-items:center;justify-content:center;gap:16px;padding:14px 0}
+#photos #counter{font-variant-numeric:tabular-nums;color:#c0d1c8}
+@media(hover:hover){#photos button:hover{background:#36594f;opacity:1}}
+@media(max-width:700px),(max-height:500px){
+ #photos{width:100%;height:100dvh;border-radius:0}
+ #photos .mast{padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+ #photos .view>button{display:none}
+ #photos .film{gap:8px;padding:0 12px calc(18px + env(safe-area-inset-bottom))}
+ #photos .film button{height:46px}
+ #photos .caption{font-size:15px;gap:10px}
+}
+@media(max-width:700px) and (orientation:portrait){
+ #photos .roll img{object-fit:cover}
+ #photos .view{max-height:125vw;align-self:center;height:100%}
+}
+@media(max-height:500px){#photos .mast{position:absolute;inset:0 0 auto;z-index:2}#photos .film{display:none}#photos .view{grid-row:1/3}#photos .caption{padding:6px}}
+#photos[open]{grid-template-columns:minmax(0,1fr)}
+#photos .film{display:grid;grid-template-columns:repeat(6,minmax(0,86px))}
+#photos .film button{width:100%;overflow:hidden}
+#photos .film img{min-width:0;min-height:0}
+#photos .mast .brand{display:flex}
+@media(max-height:500px) and (pointer:fine){#photos .view>button{display:grid}}
 </style></head><body><header class="w bar"><a class="logo" href="https://relevant.ru/"><img src="https://relevant.ru/images/logo.svg" alt="Relevant" width="140" height="36"></a><nav><a href="https://relevant.ru/about/">О компании</a><a href="https://relevant.ru/services/">Услуги</a><a href="https://relevant.ru/cases/">Кейсы</a><a href="https://relevant.ru/news/">Новости</a><a href="https://relevant.ru/contacts/">Контакты</a></nav><a class="phone" href="tel:+74994000868">+7 499 400-08-68</a><a class="btn" href="#check">Обсудить подключение</a></header>
-<main><section class="hero"><video muted loop playsinline preload="none" aria-hidden="true" id="heroWave"></video><button hidden id="motionToggle" type="button" aria-label="Приостановить фоновое видео"></button><div class="w"><h1>Обновляйте сайт<br>через ChatGPT</h1><p>Создавайте страницы и меняйте цены в чате. Настроим ChatGPT для одного раздела вашего сайта и научим редактора собирать черновики из готовых блоков. Публикацию контролируете вы.</p><div class="amount">Подключение от 30 000 ₽</div><div class="flex"><a class="btn" href="#demo">Попробовать демо</a><a class="btn outline" href="#price">Что входит в стоимость</a></div></div></section><section id="demo" class="tint"><div class="w"><h2>Как меняется сайт по вашему запросу</h2>
+<main><section class="hero"><video src="./wave.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" id="heroWave"></video><div class="w"><h1>Обновляйте сайт<br>через ChatGPT</h1><p>Создавайте страницы и меняйте цены в чате. Настроим ChatGPT для одного раздела вашего сайта и научим редактора собирать черновики из готовых блоков. Публикацию контролируете вы.</p><div class="amount">Подключение от 30 000 ₽</div><div class="flex"><a class="btn" href="#demo">Попробовать демо</a><a class="btn outline" href="#price">Что входит в стоимость</a></div></div></section><section id="demo" class="tint"><div class="w"><h2>Как меняется сайт по вашему запросу</h2>
 <div class="studio"><div class="talk"><div class="rail"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 1-2Z M8 9h9 M8 13h5"/></svg>Чат с ChatGPT</div>
 <div class="choices" role="group" aria-label="Выберите задачу"><button>Изменить цену</button><button>Заменить фото</button><button>Добавить блок</button><button>Новая услуга</button><button>Кейс</button></div>
 <div class="dialogue" aria-live="polite" aria-atomic="true"><div class="query" id="query"></div><div class="reply"><i><svg aria-hidden="true" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><title>OpenAI</title><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg></i><div><strong>ChatGPT</strong><div id="reply"></div></div></div></div></div>
 <div class="result"><div class="rail"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4h18v16H3Z M3 9h18 M8 9v11"/></svg>Страница отеля<div class="devices"><button id="desktop" aria-label="Компьютер" title="Компьютер" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M2 4h20v13H2z M12 17v4 M7 21h10"/></svg></button><button id="handset" aria-label="Телефон" title="Телефон" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M7 2h10q1 0 1 1v18q0 1-1 1H7q-1 0-1-1V3q0-1 1-1 M11 19h2"/></svg></button></div></div>
 <div class="canvas" id="canvas"><div class="frame"><div class="resort"><div class="landscape">
-<div class="innhead"><div class="brand"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 21a18 18 0 0 1 36 0"/><path d="M10 21a14 14 0 0 1 28 0"/><path d="M14 21a10 10 0 0 1 20 0"/><path d="M18 21a6 6 0 0 1 12 0"/><path d="M2 25q5 -4 11 0t11 0t11 0t11 0"/><path d="M2 30q5 -4 11 0t11 0t11 0t11 0"/><path d="M2 35q5 -4 11 0t11 0t11 0t11 0"/></svg>БЕРЕГ</div><div class="innnav"><button id="about" aria-haspopup="dialog" aria-controls="reading">О доме</button><button id="gallery">Галерея <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 18 6M6 6h12v12"/></svg></button></div><button id="innmenu" aria-label="Меню отеля" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h18M3 15h18"/></svg></button></div>
+<div class="innhead"><div class="brand"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 21a18 18 0 0 1 36 0"/><path d="M10 21a14 14 0 0 1 28 0"/><path d="M14 21a10 10 0 0 1 20 0"/><path d="M18 21a6 6 0 0 1 12 0"/><path d="M2 25q5 -4 11 0t11 0t11 0t11 0"/><path d="M2 30q5 -4 11 0t11 0t11 0t11 0"/><path d="M2 35q5 -4 11 0t11 0t11 0t11 0"/></svg>БЕРЕГ</div><div class="innnav"><button id="about" aria-haspopup="dialog" aria-controls="reading">О доме</button><button id="gallery" aria-haspopup="dialog" aria-controls="photos">Галерея <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 19 18 6M6 6h12v12"/></svg></button></div><button id="innmenu" aria-label="Меню отеля" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8h18M3 15h18"/></svg></button></div>
 <div class="story"><h3 id="headline"></h3><div id="subline"></div></div>
 <div class="detail"><div class="pairing"><div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM1 21v-2a7 5 0 0 1 14 0v2M15 4a4 4 0 0 1 0 8M17 14q5 1 5 6"/></svg><span id="guests"></span></div><div><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M3 6h18v15H3zM7 3v6m10-6v6M3 11h18M7 15h3m3 0h3"/></svg><span id="period"></span></div></div><div class="total"><span id="fact"></span><strong id="value"></strong></div></div>
-<div id="innpanel" hidden><button id="innclose" aria-label="Закрыть"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button><button id="innnext"></button></div><dialog id="reading" aria-labelledby="readTitle">
+<dialog id="reading" aria-labelledby="readTitle">
 <div class="mast"><div class="brand"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 21a18 18 0 0 1 36 0"/><path d="M10 21a14 14 0 0 1 28 0"/><path d="M14 21a10 10 0 0 1 20 0"/><path d="M18 21a6 6 0 0 1 12 0"/><path d="M2 25q5 -4 11 0t11 0t11 0t11 0"/><path d="M2 30q5 -4 11 0t11 0t11 0t11 0"/><path d="M2 35q5 -4 11 0t11 0t11 0t11 0"/></svg>БЕРЕГ</div><button id="readClose" autofocus aria-label="Закрыть"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button></div>
 <article><h3 id="readTitle"></h3><p id="deck"></p>
 <div id="bigShot" role="img"></div><div class="columns" id="chapters"></div>
@@ -475,7 +511,10 @@ html.reading,html.reading body{overflow:hidden}
 <details><summary>Сколько страниц я смогу создать? А главную можно менять?</summary><p>В подключённом разделе количество страниц зависит от вашего сайта и лимитов ИИ. Плата за запуск относится к одному типу страниц. Изменения главной или другого шаблона обсудим отдельно, если они не входили в согласованный объём.</p></details>
 <details><summary>Что останется, если мы перестанем работать с Relevant?</summary><p>В вашем проекте останутся страницы, настроенный шаблон и инструкции. Передадим порядок управления доступами. Для продолжения работы в чате понадобятся действующие учётные записи и лицензии выбранных сервисов.</p></details>
 <details><summary>Когда всё-таки нужен разработчик?</summary><p>Для изменения архитектуры, логики заказа, расчёта скидок, оплаты или связи с CRM. Если вы хотите передать нам и регулярные правки, посмотрите <a href="https://relevant.ru/services/tech-support/">техническую поддержку</a>. С подготовкой текстов поможет <a href="https://relevant.ru/services/content-marketing/">команда контент-маркетинга</a>.</p></details>
-</div></div></section><section class="soft last"><div class="w"><h2>Какую задачу вы хотите передать ассистенту?</h2><a href="#check" class="btn">Обсудить подключение</a></div></section></main><footer class="w bar foot"><a href="https://relevant.ru/services/">Все услуги ↗</a><a href="https://relevant.ru/privacy/">Политика обработки данных</a><a href="tel:88003330421">8 800 333-04-21</a></footer>
+</div></div></section><section class="soft last"><div class="w"><h2>Какую задачу вы хотите передать ассистенту?</h2><a href="#check" class="btn">Обсудить подключение</a></div></section><dialog id="photos" aria-label="Фотографии отеля Берег">
+<div class="mast"><div class="brand"><svg viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 21a18 18 0 0 1 36 0"/><path d="M10 21a14 14 0 0 1 28 0"/><path d="M14 21a10 10 0 0 1 20 0"/><path d="M18 21a6 6 0 0 1 12 0"/><path d="M2 25q5 -4 11 0t11 0t11 0t11 0"/><path d="M2 30q5 -4 11 0t11 0t11 0t11 0"/><path d="M2 35q5 -4 11 0t11 0t11 0t11 0"/></svg>БЕРЕГ</div><button id="exitShot" aria-label="Закрыть галерею"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5L19 19M5 19L19 5"/></svg></button></div>
+<div class="view"><div class="roll" id="roll"></div><button id="prevShot" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5L8 12L15 19"/></svg></button><button id="nextShot" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5L16 12L9 19"/></svg></button></div>
+<div><div class="caption" aria-live="polite" aria-atomic="true"><span id="photoTitle"></span><span id="counter"></span></div><div class="film" id="film"></div></div></dialog></main><footer class="w bar foot"><a href="https://relevant.ru/services/">Все услуги ↗</a><a href="https://relevant.ru/privacy/">Политика обработки данных</a><a href="tel:88003330421">8 800 333-04-21</a></footer>
 <script>const $=id=>document.getElementById(id),press=(el,v)=>el.setAttribute('aria-pressed',String(v));
 const examples=[
 ['Измени цену за ночь для двоих с 9 000 на 10 500 ₽.','Готово. Ночь для двоих теперь стоит 10 500 ₽.','Дом с террасой','Панорамные окна и выход к реке','Ночь для двоих','10 500 ₽'],
@@ -499,9 +538,9 @@ const inn=[
  ['Выходные','у Волги','2 гостя','2 ночи','За весь тур','18 000 ₽','О туре','Две ночи в доме на берегу Волги. Завтраки для двоих включены в стоимость тура.'],
  ['Выезд','команды','10:00 · Сессия','18:00 · Ужин','Участники','24 гостя','О встрече','Утро посвятили стратегической сессии, вечером вся команда собралась на ужин на террасе.']
 ];
-let key=-1,river=false;
-const canvas=$('canvas'),panel=$('innpanel'),menu=$('innmenu'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
-function closeInn(){panel.hidden=true;canvas.classList.remove('openMenu');menu.setAttribute('aria-expanded','false')}
+let key=-1;
+const canvas=$('canvas'),menu=$('innmenu'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+function closeInn(){canvas.classList.remove('openMenu');menu.setAttribute('aria-expanded','false')}
 function show(k){
  if(k===key){closeInn();return;}layer?.remove();
  closeInn();key=k;
@@ -581,7 +620,6 @@ function readStory(){
  [$('asideTitle').textContent,$('asideBody').textContent]=sections[3];
  document.documentElement.classList.add('reading');reading.showModal();reading.scrollTop=0;
 }
-function restoreInn(){closeInn();(menu.offsetWidth?menu:$('gallery')).focus({preventScroll:true})}
 $('readClose').onclick=()=>reading.close();
 reading.onclose=()=>{
  document.documentElement.classList.remove('reading');
@@ -589,15 +627,63 @@ reading.onclose=()=>{
 };
 reading.onclick=e=>{if(e.target===reading){const r=reading.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)reading.close()}};
 document.addEventListener('click',e=>{if(canvas.classList.contains('openMenu')&&!e.target.closest('#innmenu,.innnav'))closeInn()});
-function paintGallery(){
- panel.className=river?'water':'house';
- $('innnext').textContent=river?'Показать дом →':'Вид с террасы →';
+const album=$('photos'),roll=$('roll'),film=$('film');
+const pictures=[
+ [canvas.style.getPropertyValue('--house').slice(4,-1),'Дом у реки'],
+ [canvas.style.getPropertyValue('--water').slice(4,-1),'Вид с террасы'],
+ ['room.webp','Спальня с видом на Волгу'],
+ ['breakfast.webp','Завтрак на террасе'],
+ ['bath.webp','Ванная с панорамным окном'],
+ ['evening.webp','Вечер на берегу']
+];
+let current=0,drag=null;
+function slide(n,animate=true){
+ const len=pictures.length;
+ current=(n+len)%len;
+ roll.style.transition=animate&&!reduce.matches&&n>=0&&n<len?'transform .3s ease-out':'none';
+ roll.style.transform='translateX('+(-100*current)+'%)';
+ $('photoTitle').textContent=pictures[current][1];
+ $('counter').textContent=(current+1)+' / '+len;
+ [...film.children].forEach((b,i)=>b.setAttribute('aria-current',String(i===current)));
+ [...roll.children].forEach((img,i)=>img.setAttribute('aria-hidden',String(i!==current)));
 }
-$('gallery').onclick=()=>{closeInn();river=key===1;panel.hidden=false;paintGallery();$('innclose').focus({preventScroll:true})};
+$('gallery').onclick=()=>{
+ closeInn();
+ if(!roll.children.length)pictures.forEach(([url,name],i)=>{
+  const img=new Image(),thumb=document.createElement('button');
+  img.src=url;img.alt=name;img.draggable=false;roll.append(img);
+  thumb.append(img.cloneNode());thumb.setAttribute('aria-label',name);
+  thumb.onclick=()=>slide(i);film.append(thumb);
+ });
+ document.documentElement.classList.add('reading');album.showModal();slide(key===1?1:0,false);
+};
 $('about').onclick=readStory;
-$('innnext').onclick=()=>{river=!river;paintGallery()};
-$('innclose').onclick=restoreInn;
-canvas.addEventListener('keydown',e=>{if(e.key==='Escape'&&!reading.open)restoreInn()});
+$('prevShot').onclick=()=>slide(current-1);
+$('nextShot').onclick=()=>slide(current+1);
+$('exitShot').onclick=()=>album.close();
+album.onclick=e=>{if(e.target===album)album.close()};
+album.onclose=()=>{drag=null;document.documentElement.classList.remove('reading');(menu.offsetWidth?menu:$('gallery')).focus({preventScroll:true})};
+album.onkeydown=e=>{
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();slide(current+(e.key==='ArrowRight'?1:-1))}
+};
+const viewPort=roll.parentElement;
+viewPort.onpointerdown=e=>{
+ if(e.target.closest('button')||!e.isPrimary||e.button!==0)return;
+ drag={id:e.pointerId,x:e.clientX,y:e.clientY};viewPort.setPointerCapture(e.pointerId);
+};
+viewPort.onpointermove=e=>{
+ if(drag?.id!==e.pointerId)return;
+ const dx=e.clientX-drag.x;
+ roll.style.transition='none';
+ roll.style.transform='translateX('+(-current*roll.clientWidth+dx)+'px)';
+};
+viewPort.onpointerup=e=>{
+ if(drag?.id!==e.pointerId)return;
+ const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag=null;
+ slide(current+(Math.abs(dx)>Math.max(32,Math.abs(dy))?-Math.sign(dx):0));
+};
+viewPort.onpointercancel=()=>{drag=null;slide(current)};
+canvas.addEventListener('keydown',e=>{if(e.key==='Escape'&&canvas.classList.contains('openMenu')){closeInn();menu.focus({preventScroll:true})}});
 show(3);
 const cms=[...$('cms').children],tips=[
 ['Проверим права на раздел','Уточним версию 1С-Битрикс, структуру инфоблоков, права редактора и возможность тестовых правок. Может понадобиться отдельный модуль.'],
@@ -626,18 +712,13 @@ const body=['Здравствуйте! Прошу оценить подключ�
 $('bodytext').value=body;$('mail').href='mailto:info@relevant.ru?subject='+encodeURIComponent('Управление сайтом через ИИ')+'&body='+encodeURIComponent(body);$('letter').hidden=false;$('hint').textContent='Письмо готово. Чтобы мы получили заявку, отправьте его на info@relevant.ru из своей почты.';$('letter').scrollIntoView({block:'nearest'})};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('bodytext').value);$('hint').textContent='Текст скопирован. Отправьте его на info@relevant.ru.'}catch{$('bodytext').select();$('hint').textContent='Скопируйте выделенный текст и отправьте на info@relevant.ru.'}};
 (()=>{
-const video=$('heroWave'),button=$('motionToggle'),quiet=matchMedia('(prefers-reduced-motion: reduce)');
-let paused=false,visible=false;
-function sync(){
- if(quiet.matches){video.pause();video.classList.remove('live');button.hidden=true;return}
- if(!visible||document.hidden||paused){video.pause();return}
- if(!video.src)video.src='./wave.mp4';
- video.muted=true;video.play().catch(()=>{if(visible&&!paused&&!quiet.matches){button.hidden=false;button.dataset.paused='';button.setAttribute('aria-label','Воспроизвести фоновое видео')}});
-}
-video.onplaying=()=>{video.classList.add('live');button.hidden=false;delete button.dataset.paused;button.setAttribute('aria-label','Приостановить фоновое видео')};
-video.onerror=()=>{button.hidden=true;video.classList.remove('live')};
-button.onclick=()=>{paused=!video.paused;if(paused){button.dataset.paused='';button.setAttribute('aria-label','Воспроизвести фоновое видео')}sync()};
-new IntersectionObserver(([entry])=>{visible=entry.intersectionRatio>=.01;sync()},{threshold:[0,.01]}).observe(video);
-document.addEventListener('visibilitychange',sync);quiet.addEventListener('change',sync);
+const video=$('heroWave');
+video.onplaying=()=>video.classList.add('live');
+function playWave(){if(video.paused&&!document.hidden){video.muted=true;video.play().catch(()=>{})}}
+document.addEventListener('visibilitychange',playWave);
+window.addEventListener('pageshow',playWave);
+document.addEventListener('pointerdown',playWave,{passive:true});
+if(!video.paused)video.classList.add('live');
+playWave();
 })();
 </script></body></html>
